@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#24193d">
+<meta name="description" content="Juego retro de exploración inspirado en la Danza del Tigre y el Venado de San Juan Nonualco, La Paz, El Salvador.">
+<title>Tigre y Venado: ¡Las máscaras perdidas!</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="marco">
+  <canvas id="juego" width="480" height="270" aria-label="Juego Tigre y Venado"></canvas>
+  <div id="tactil" aria-hidden="true">
+    <div id="stick"><div id="pomo"></div></div>
+    <button id="btnB" class="bt redondo" aria-label="B: volver">B</button>
+    <button id="btnA" class="bt redondo grande" aria-label="A: acción y honda">A</button>
+    <button id="btnMenu" class="bt plano" aria-label="Opciones">☰</button>
+    <button id="btnMapa" class="bt plano">MAPA</button>
+    <button id="btnPiezas" class="bt plano">PIEZAS</button>
+    <p id="pistaGirar">Tip: girá el teléfono para ver el juego más grande</p>
+  </div>
+</div>
+<div id="visor" hidden>
+  <div class="visor-caja" role="dialog" aria-label="Exhibición del museo">
+    <div class="etiquetas"></div>
+    <h2></h2>
+    <img alt="" hidden>
+    <p class="pie" hidden></p>
+    <div class="texto"></div>
+    <p class="fuente"></p>
+    <button id="visorCerrar" class="bt plano">Cerrar</button>
+  </div>
+</div>
+<noscript><p style="color:#e7c9c2;font-family:monospace;padding:2em">Este juego necesita JavaScript.</p></noscript>
+<script src="js/fuente.js"></script>
+<script src="js/manifiesto.js"></script>
+<script src="js/datos_pueblo.js"></script>
+<script src="js/datos_zonas.js"></script>
+<script src="js/datos_textos.js"></script>
+<script src="js/datos_juego.js"></script>
+<script src="js/datos_extra.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/texto.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/entrada.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/juego.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/cinematicas.js"></script>
+<script src="js/combate.js"></script>
+<script src="js/mundo.js"></script>
+<script src="js/final.js"></script>
+<script src="js/museo.js"></script>
+<script src="js/escenas.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

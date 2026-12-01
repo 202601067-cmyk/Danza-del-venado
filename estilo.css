@@ -1,0 +1,105 @@
+/* Paleta del juego (32 colores extraídos del arte original): se usan algunos en la interfaz HTML */
+:root {
+  --negro: #100b11; --noche: #24193d; --violeta: #332052; --morado: #6b2e7a;
+  --oro: #f0aa2c; --oro-claro: #f8cc6f; --cal: #e7c9c2; --vino: #9a2033;
+  --turquesa: #2b9da3; --buganvilia: #e12a79;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; background: var(--negro); overflow: hidden;
+  touch-action: none; user-select: none; -webkit-user-select: none; overscroll-behavior: none;
+}
+#marco { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#juego {
+  display: block; background: var(--noche);
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  outline: none;
+}
+/* ---------- controles táctiles (solo si se eligió «Teléfono o tablet») ----------
+   Tres acomodos (los calcula J.ajustar):
+   .modo-abajo  : tablet o teléfono vertical  -> controles en la franja de abajo, sin tapar el juego
+   .modo-lados  : teléfono horizontal alargado -> controles en las franjas de los costados
+   .modo-encima : pantallas justas             -> controles transparentes encima del juego      */
+#tactil { position: fixed; inset: 0; pointer-events: none; display: none; z-index: 2; }
+body.tactil.jugando #tactil, body.tactil.con-controles #tactil { display: block; }
+#stick {
+  position: absolute; left: calc(18px + env(safe-area-inset-left)); bottom: calc(18px + env(safe-area-inset-bottom));
+  width: 112px; height: 112px; border-radius: 50%;
+  background: rgba(36, 25, 61, .5); border: 4px solid rgba(240, 170, 44, .7);
+  box-shadow: 0 0 0 3px rgba(16, 11, 17, .55); pointer-events: auto; touch-action: none;
+}
+#pomo {
+  position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px;
+  border-radius: 50%; background: var(--oro); border: 4px solid var(--negro);
+  box-shadow: inset -5px -5px 0 #df7521, inset 4px 4px 0 var(--oro-claro);
+}
+.bt {
+  font-family: "Courier New", monospace; font-weight: 900; color: var(--cal);
+  border: 4px solid var(--negro); pointer-events: auto; touch-action: none; padding: 0;
+  box-shadow: 0 0 0 3px var(--oro), 0 5px 0 3px var(--negro);
+}
+.bt:active, .bt.activo { transform: translateY(3px); box-shadow: 0 0 0 3px var(--oro-claro), 0 2px 0 3px var(--negro); }
+.redondo { position: absolute; border-radius: 50%; width: 54px; height: 54px; font-size: 22px; background: var(--morado); }
+.redondo.grande { width: 72px; height: 72px; font-size: 30px; background: var(--vino); }
+#btnA { right: calc(18px + env(safe-area-inset-right)); bottom: calc(62px + env(safe-area-inset-bottom)); }
+#btnB { right: calc(100px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); }
+.plano { position: absolute; height: 38px; min-width: 60px; padding: 0 10px; font-size: 15px; background: var(--violeta); border-radius: 6px; }
+/* los botones de mapa, piezas y opciones solo tienen sentido caminando */
+body:not(.jugando) .plano { display: none; }
+#btnMenu { top: 10px; right: calc(10px + env(safe-area-inset-right)); width: 46px; min-width: 0; }
+#btnPiezas { top: 10px; right: calc(70px + env(safe-area-inset-right)); }
+#btnMapa { top: 10px; right: calc(166px + env(safe-area-inset-right)); }
+#pistaGirar { display: none; position: absolute; left: 0; right: 0; margin: 0; text-align: center;
+  font: bold 13px "Courier New", monospace; color: #cbb9db; pointer-events: none; }
+
+/* encima del juego: transparentes para no tapar personajes ni textos */
+body.modo-encima #stick { width: 100px; height: 100px; background: rgba(36, 25, 61, .22); border-color: rgba(240, 170, 44, .45); box-shadow: none; }
+body.modo-encima #pomo { width: 42px; height: 42px; margin: -21px 0 0 -21px; opacity: .6; }
+body.modo-encima .redondo { opacity: .5; }
+body.modo-encima .plano { opacity: .55; height: 32px; font-size: 13px; }
+body.modo-encima .bt.activo, body.modo-encima .bt:active { opacity: .9; }
+body.modo-encima #btnA { width: 64px; height: 64px; font-size: 26px; bottom: calc(56px + env(safe-area-inset-bottom)); }
+body.modo-encima #btnB { width: 48px; height: 48px; font-size: 20px; right: calc(92px + env(safe-area-inset-right)); }
+body.modo-encima #btnPiezas { right: calc(64px + env(safe-area-inset-right)); }
+body.modo-encima #btnMapa { right: calc(150px + env(safe-area-inset-right)); }
+
+/* franjas de los costados: nada queda encima del juego */
+body.modo-lados #stick { width: 100px; height: 100px; left: calc((var(--lado) - 100px) / 2); bottom: calc(16px + env(safe-area-inset-bottom)); }
+body.modo-lados #pomo { width: 42px; height: 42px; margin: -21px 0 0 -21px; }
+body.modo-lados #btnA { width: 62px; height: 62px; font-size: 26px; right: max(6px, calc((var(--lado) - 110px) / 2)); bottom: calc(64px + env(safe-area-inset-bottom)); }
+body.modo-lados #btnB { width: 46px; height: 46px; font-size: 20px; right: calc(max(6px, calc((var(--lado) - 110px) / 2)) + 58px); bottom: calc(14px + env(safe-area-inset-bottom)); }
+body.modo-lados .plano { height: 34px; font-size: 13px; min-width: 0; width: calc(var(--lado) - 24px); max-width: 96px; }
+body.modo-lados #btnMenu { top: 10px; left: calc((var(--lado) - min(96px, calc(var(--lado) - 24px))) / 2); right: auto; }
+body.modo-lados #btnMapa { top: 54px; left: calc((var(--lado) - min(96px, calc(var(--lado) - 24px))) / 2); right: auto; }
+body.modo-lados #btnPiezas { top: 10px; right: calc((var(--lado) - min(96px, calc(var(--lado) - 24px))) / 2); }
+
+/* franja de abajo (tablet / teléfono vertical) */
+body.modo-abajo #stick { left: calc(22px + env(safe-area-inset-left)); bottom: calc(max(18px, (var(--barra) - 150px) / 2) + env(safe-area-inset-bottom)); }
+body.modo-abajo #btnA { right: calc(22px + env(safe-area-inset-right)); bottom: calc(max(18px, (var(--barra) - 150px) / 2) + 50px + env(safe-area-inset-bottom)); }
+body.modo-abajo #btnB { right: calc(106px + env(safe-area-inset-right)); bottom: calc(max(18px, (var(--barra) - 150px) / 2) + env(safe-area-inset-bottom)); }
+body.modo-abajo #btnMapa, body.modo-abajo #btnPiezas, body.modo-abajo #btnMenu { top: auto; right: auto; bottom: calc(max(18px, (var(--barra) - 150px) / 2) + 40px + env(safe-area-inset-bottom)); }
+body.modo-abajo #btnMapa { left: calc(50% - 116px); }
+body.modo-abajo #btnPiezas { left: calc(50% - 46px); }
+body.modo-abajo #btnMenu { left: calc(50% + 50px); }
+/* teléfono vertical: la fila de botones va arriba del joystick y A/B */
+body.modo-abajo.estrecho #btnMapa, body.modo-abajo.estrecho #btnPiezas, body.modo-abajo.estrecho #btnMenu { bottom: calc(max(18px, (var(--barra) - 190px) / 2) + 150px + env(safe-area-inset-bottom)); }
+body.modo-abajo.estrecho #stick { bottom: calc(max(18px, (var(--barra) - 190px) / 2) + env(safe-area-inset-bottom)); }
+body.modo-abajo.estrecho #btnA { bottom: calc(max(18px, (var(--barra) - 190px) / 2) + 50px + env(safe-area-inset-bottom)); }
+body.modo-abajo.estrecho #btnB { bottom: calc(max(18px, (var(--barra) - 190px) / 2) + env(safe-area-inset-bottom)); }
+body.modo-abajo.vertical.estrecho #pistaGirar { display: block; bottom: calc(var(--barra) - 30px); }
+/* ---------- aviso de orientación (ya no obliga: en vertical el juego se acomoda arriba) ---------- */
+#girar { display: none; }
+/* ---------- visor del museo (fotos reales a resolución completa) ---------- */
+#visor { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
+  background: rgba(16, 11, 17, .78); padding: 12px; }
+#visor[hidden] { display: none; }
+.visor-caja { background: var(--noche); color: var(--cal); border: 4px solid var(--oro); box-shadow: 0 0 0 4px var(--negro), 0 0 0 7px var(--vino);
+  max-width: 760px; width: 100%; max-height: 100%; overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch;
+  padding: 14px 18px 16px; font-family: system-ui, "Segoe UI", Roboto, sans-serif; font-size: 15px; line-height: 1.45; }
+.visor-caja h2 { font-family: "Courier New", monospace; color: var(--oro-claro); margin: 6px 0 10px; font-size: 20px; }
+.visor-caja img { display: block; max-width: 100%; max-height: 46vh; margin: 0 auto; border: 3px solid var(--negro); image-rendering: auto; }
+.visor-caja .pie { color: #cbb9db; font-size: 12px; margin: 4px 0 8px; text-align: center; }
+.visor-caja .fuente { color: #93ced7; font-size: 13px; font-style: italic; }
+.visor-caja .etiquetas span { display: inline-block; font: bold 12px "Courier New", monospace; color: var(--negro); padding: 2px 6px; margin-right: 6px; border: 2px solid var(--negro); }
+#visorCerrar { display: block; margin: 10px 0 0 auto; height: 34px; }
+.visor-caja img[hidden], .visor-caja .pie[hidden] { display: none; }

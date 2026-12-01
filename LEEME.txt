@@ -1,0 +1,18 @@
+TIGRE Y VENADO: ¡LAS MÁSCARAS PERDIDAS!  (versión 0.6: juego completo, pasos 1 a 3 de 4)
+Juego retro de exploración inspirado en la Danza del Tigre y el Venado de San Juan Nonualco, La Paz, El Salvador.
+
+CÓMO JUGAR
+- Doble clic en index.html (funciona sin internet, también desde file://).
+- Al abrir, elegí «Computadora» o «Teléfono o tablet» (se cambia después en Opciones → Controles).
+- Computadora: WASD/flechas caminar · E/Espacio hablar · P piezas (en una pelea, P dispara la honda) · M mapa · L logros · Esc opciones.
+- Teléfono o tablet: joystick + botones A/B (A habla y dispara); MAPA, PIEZAS y ☰. Sirve en horizontal y en vertical.
+- El cuadro de arriba a la izquierda dice qué hacer (★) y cómo llegar (»). Con las 11 piezas, andá a la iglesia y hablá con la mayordoma.
+
+CRÉDITOS Y ORIGEN DEL MATERIAL
+- Fondos pintados y portada: arte original del proyecto (carpeta "01_Arte_generado_original"), recortados y optimizados.
+- Sprites, retratos, tiles, edificios, logos y fuente "Nonualco 8": creados con código (Python + Pillow) para este juego; ver carpeta herramientas/.
+- Paleta: 32 colores extraídos del arte original.
+- Música y sonidos: composiciones chiptune originales (incluye 3 cumbias al estilo salvadoreño) con Web Audio API. NO es la música tradicional de la danza ni copia canciones de otros autores.
+- Contenido cultural: investigación "La danza del Tigre y el Venado de San Juan Nonualco" (Sociología 4.0, 2026) y sus fuentes (ver docs/notas_investigacion.md).
+- Fotos reales (assets/museo): solo se usarán en el museo, con su fuente.
+
