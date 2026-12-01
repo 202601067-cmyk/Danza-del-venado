@@ -86,11 +86,51 @@
   })();
 
   var A = J.audio = { ctx: null, nombre: null, pendiente: null };
+  // Silencio en WAV (hecho en memoria, sin archivos): en iPhone, sonar un <audio> dentro del toque
+  // cambia la sesión a «reproducción» y así el interruptor de silencio no apaga la música del juego.
+  function wavSilencio() {
+    var n = 4000, b = new ArrayBuffer(44 + n), v = new DataView(b), i;
+    function s(o, t) { for (var k = 0; k < t.length; k++) v.setUint8(o + k, t.charCodeAt(k)); }
+    s(0, 'RIFF'); v.setUint32(4, 36 + n, true); s(8, 'WAVE'); s(12, 'fmt '); v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true);
+    v.setUint16(32, 1, true); v.setUint16(34, 8, true); s(36, 'data'); v.setUint32(40, n, true);
+    for (i = 0; i < n; i++) v.setUint8(44 + i, 128);
+    return new Blob([b], { type: 'audio/wav' });
+  }
+  var esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function sesionReproduccion() {
+    try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; return; } } catch (e) { }
+    if (!esIOS) return;
+    try {
+      if (!A.htmlAudio) {
+        var a = new Audio(); a.src = URL.createObjectURL(wavSilencio()); a.loop = true;
+        a.setAttribute('playsinline', ''); a.setAttribute('x-webkit-airplay', 'deny'); A.htmlAudio = a;
+      }
+      if (A.htmlAudio.paused) { var p = A.htmlAudio.play(); if (p && p.catch) p.catch(function () { }); }
+    } catch (e) { }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && A.htmlAudio) A.htmlAudio.pause();
+  });
+
+  // Se llama en cada gesto (tecla, clic, soltar el dedo). Crea el audio la primera vez y lo
+  // «despierta» si el navegador lo dejó suspendido o interrumpido (celulares).
   A.iniciar = function () {
-    if (A.ctx) { if (A.ctx.state === 'suspended') A.ctx.resume(); return; }
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
-    try { A.ctx = new AC(); } catch (e) { return; }
+    if (!A.ctx) {
+      try { A.ctx = new AC(); } catch (e) { return; }
+      crearMezcla();
+    }
+    var c = A.ctx;
+    if (c.state !== 'running') {
+      try { var r = c.resume(); if (r && r.catch) r.catch(function () { }); } catch (e) { }
+      // buffer vacío dentro del gesto: desbloquea el audio en iOS/Safari viejos
+      try { var src = c.createBufferSource(); src.buffer = c.createBuffer(1, 1, 22050); src.connect(c.destination); src.start(0); } catch (e) { }
+    }
+    sesionReproduccion();
+  };
+  function crearMezcla() {
     var c = A.ctx;
     A.maestro = c.createGain(); A.maestro.connect(c.destination);
     A.gMus = c.createGain(); A.gMus.gain.value = 0.8; A.gMus.connect(A.maestro);
@@ -100,7 +140,7 @@
     A.ruido = b;
     A.aplicarVolumen();
     if (A.pendiente) { var p = A.pendiente; A.pendiente = null; A.musica(p); }
-  };
+  }
   A.aplicarVolumen = function () {
     if (!A.ctx) return;
     A.maestro.gain.setTargetAtTime(J.opciones.silencio ? 0 : J.opciones.volumen, A.ctx.currentTime, 0.02);

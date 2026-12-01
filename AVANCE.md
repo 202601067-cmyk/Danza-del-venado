@@ -242,6 +242,8 @@ Ver la tabla de decisiones (sección 4). Incluye:
 ### 1f. Ajustes del 1 de diciembre (publicado en GitHub Pages)
 - **Orden de la aventura:** la abuela y la flecha mandan primero con el Viejo (su máscara la tiene la Siguanaba, en la quebrada) y después con el Tigre (el Cipitío está en la cueva, que se entra pasando la quebrada). Así ya no te mandan al Cipitío y te topás antes con la Siguanaba. El Tigre también avisa que en la quebrada sale la Siguanaba.
 - **«Cómo se juega»:** pantalla de controles antes de empezar una partida nueva (versión teclado o versión táctil, según lo elegido). Se vuelve a ver con la tecla H o en Opciones → Ver controles. La ayuda de abajo, en los primeros 15 s, ahora dice: E hablar · P piezas/honda · M mapa · L logros · Esc opciones · H ayuda.
+- **Sonido en el celular:** el audio se activa al *soltar* el dedo (touchend/pointerup/click), que es el gesto que aceptan los navegadores de celular, y se reactiva si quedó suspendido. En iPhone se pide la sesión de «reproducción» para que el interruptor de silencio no apague la música. Probado solo con emulación: falta confirmarlo en un teléfono real.
+- **Botón LOGROS** en pantalla para teléfono y tablet (también aparece en «Cómo se juega»).
 - **Publicación:** repositorio `202601067-cmyk/Danza-del-venado` (ramas `main` y `gh-pages`), página https://202601067-cmyk.github.io/Danza-del-venado/ (hay que tener activado Settings → Pages).
 
 ### 1e. Versión de un solo archivo (para publicar)

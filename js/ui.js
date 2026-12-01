@@ -166,7 +166,8 @@
       [['B'], '', 'Volver y cerrar'],
       [['MAPA'], '', 'Mapa y viaje rápido'],
       [['PIEZAS'], '', 'Panel de piezas y pistas'],
-      [['☰'], '', 'Opciones, logros y esta ayuda'],
+      [['LOGROS'], '', 'Ver tus logros'],
+      [['☰'], '', 'Opciones, volumen y esta ayuda'],
       [['toque'], '', 'Tocar la pantalla también avanza los diálogos']
     ];
     function tecla(ctx, x, y, txt) {
@@ -201,7 +202,7 @@
           f[0].forEach(function (k) { x += tecla(ctx, x, y, k) + 3; });
           if (f[1]) { J.texto(ctx, f[1], x + 2, y + 1, 'piedra_clara'); }
           J.texto(ctx, f[2], 196, y + 1, 'cal');
-          y += J.esTactil ? 19 : 17;
+          y += J.esTactil ? 18 : 17;
         });
         // cuadro de objetivo
         var by = 192;

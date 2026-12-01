@@ -11,6 +11,11 @@
   var E = J.entrada = { tec: {}, virt: {}, latch: {}, antes: {}, ahora: {}, eje: { x: 0, y: 0 }, toque: null, _toque: null, usado: false };
 
   function desbloquearAudio() { if (J.audio) J.audio.iniciar(); }
+  // En celular el navegador solo deja activar el sonido al SOLTAR el dedo (touchend/pointerup/click),
+  // no al apoyarlo; por eso se escuchan todos esos gestos (en fase de captura, antes que nadie).
+  ['pointerup', 'touchend', 'click', 'mousedown', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, desbloquearAudio, { capture: true, passive: true });
+  });
 
   window.addEventListener('keydown', function (e) {
     var a = MAPA[e.code];
@@ -115,7 +120,7 @@
       b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     }
     boton('btnA', 'accion'); boton('btnB', 'atras');
-    boton('btnMapa', 'mapa'); boton('btnPiezas', 'piezas'); boton('btnMenu', 'menu');
+    boton('btnMapa', 'mapa'); boton('btnPiezas', 'piezas'); boton('btnMenu', 'menu'); boton('btnLogros', 'logros');
     document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   };
 })();

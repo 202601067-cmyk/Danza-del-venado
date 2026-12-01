@@ -49,6 +49,7 @@ body:not(.jugando) .plano { display: none; }
 #btnMenu { top: 10px; right: calc(10px + env(safe-area-inset-right)); width: 46px; min-width: 0; }
 #btnPiezas { top: 10px; right: calc(70px + env(safe-area-inset-right)); }
 #btnMapa { top: 10px; right: calc(166px + env(safe-area-inset-right)); }
+#btnLogros { top: 10px; right: calc(246px + env(safe-area-inset-right)); }
 #pistaGirar { display: none; position: absolute; left: 0; right: 0; margin: 0; text-align: center;
   font: bold 13px "Courier New", monospace; color: #cbb9db; pointer-events: none; }
 
@@ -62,6 +63,7 @@ body.modo-encima #btnA { width: 64px; height: 64px; font-size: 26px; bottom: cal
 body.modo-encima #btnB { width: 48px; height: 48px; font-size: 20px; right: calc(92px + env(safe-area-inset-right)); }
 body.modo-encima #btnPiezas { right: calc(64px + env(safe-area-inset-right)); }
 body.modo-encima #btnMapa { right: calc(150px + env(safe-area-inset-right)); }
+body.modo-encima #btnLogros { right: calc(220px + env(safe-area-inset-right)); }
 
 /* franjas de los costados: nada queda encima del juego */
 body.modo-lados #stick { width: 100px; height: 100px; left: calc((var(--lado) - 100px) / 2); bottom: calc(16px + env(safe-area-inset-bottom)); }
@@ -72,17 +74,19 @@ body.modo-lados .plano { height: 34px; font-size: 13px; min-width: 0; width: cal
 body.modo-lados #btnMenu { top: 10px; left: calc((var(--lado) - min(96px, calc(var(--lado) - 24px))) / 2); right: auto; }
 body.modo-lados #btnMapa { top: 54px; left: calc((var(--lado) - min(96px, calc(var(--lado) - 24px))) / 2); right: auto; }
 body.modo-lados #btnPiezas { top: 10px; right: calc((var(--lado) - min(96px, calc(var(--lado) - 24px))) / 2); }
+body.modo-lados #btnLogros { top: 54px; right: calc((var(--lado) - min(96px, calc(var(--lado) - 24px))) / 2); }
 
 /* franja de abajo (tablet / teléfono vertical) */
 body.modo-abajo #stick { left: calc(22px + env(safe-area-inset-left)); bottom: calc(max(18px, (var(--barra) - 150px) / 2) + env(safe-area-inset-bottom)); }
 body.modo-abajo #btnA { right: calc(22px + env(safe-area-inset-right)); bottom: calc(max(18px, (var(--barra) - 150px) / 2) + 50px + env(safe-area-inset-bottom)); }
 body.modo-abajo #btnB { right: calc(106px + env(safe-area-inset-right)); bottom: calc(max(18px, (var(--barra) - 150px) / 2) + env(safe-area-inset-bottom)); }
-body.modo-abajo #btnMapa, body.modo-abajo #btnPiezas, body.modo-abajo #btnMenu { top: auto; right: auto; bottom: calc(max(18px, (var(--barra) - 150px) / 2) + 40px + env(safe-area-inset-bottom)); }
-body.modo-abajo #btnMapa { left: calc(50% - 116px); }
-body.modo-abajo #btnPiezas { left: calc(50% - 46px); }
-body.modo-abajo #btnMenu { left: calc(50% + 50px); }
+body.modo-abajo #btnMapa, body.modo-abajo #btnPiezas, body.modo-abajo #btnLogros, body.modo-abajo #btnMenu { top: auto; right: auto; width: 70px; min-width: 0; padding: 0; font-size: 13px; bottom: calc(max(18px, (var(--barra) - 150px) / 2) + 40px + env(safe-area-inset-bottom)); }
+body.modo-abajo #btnMapa { left: calc(50% - 154px); }
+body.modo-abajo #btnPiezas { left: calc(50% - 76px); }
+body.modo-abajo #btnLogros { left: calc(50% + 2px); }
+body.modo-abajo #btnMenu { left: calc(50% + 80px); }
 /* teléfono vertical: la fila de botones va arriba del joystick y A/B */
-body.modo-abajo.estrecho #btnMapa, body.modo-abajo.estrecho #btnPiezas, body.modo-abajo.estrecho #btnMenu { bottom: calc(max(18px, (var(--barra) - 190px) / 2) + 150px + env(safe-area-inset-bottom)); }
+body.modo-abajo.estrecho #btnMapa, body.modo-abajo.estrecho #btnPiezas, body.modo-abajo.estrecho #btnLogros, body.modo-abajo.estrecho #btnMenu { bottom: calc(max(18px, (var(--barra) - 190px) / 2) + 150px + env(safe-area-inset-bottom)); }
 body.modo-abajo.estrecho #stick { bottom: calc(max(18px, (var(--barra) - 190px) / 2) + env(safe-area-inset-bottom)); }
 body.modo-abajo.estrecho #btnA { bottom: calc(max(18px, (var(--barra) - 190px) / 2) + 50px + env(safe-area-inset-bottom)); }
 body.modo-abajo.estrecho #btnB { bottom: calc(max(18px, (var(--barra) - 190px) / 2) + env(safe-area-inset-bottom)); }
