@@ -237,7 +237,6 @@
     ['h', 'LEYENDAS'], ['', 'La Siguanaba, el Cipitío y el Cadejo son leyendas'], ['', 'populares salvadoreñas; aquí aparecen como ficción.'], ['', ''],
     ['h', 'AGRADECIMIENTOS'], ['', 'A la comunidad de San Juan Nonualco,'], ['', 'a sus danzantes, al tamborero, a la mayordomía'], ['', 'y a la iglesia que cuida las máscaras.'],
     ['', 'Al portador de la tradición que compartió su memoria.'], ['', 'A quienes respondieron la encuesta.'], ['', ''], ['', ''],
-    ['h', 'EN MEMORIA'], ['', 'En memoria de Techis y Komanche.'], ['', ''], ['', ''],
     ['s', 'Lo que no se cuenta, se olvida.'], ['', ''], ['', ''], ['t', '¡Gracias por jugar!']
   ];
   J.escenaCreditos = function () {
