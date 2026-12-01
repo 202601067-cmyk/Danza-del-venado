@@ -239,6 +239,11 @@ Ver la tabla de decisiones (sección 4). Incluye:
 - **Créditos:** nueva sección «CÓDIGO» (HTML5, JavaScript y Canvas 2D; arte con Python + Pillow; sonido con Web Audio API). Sin logos de la universidad, por decisión de la autora.
 - Subtítulos de sonido y avisos se movieron un poco más abajo para no chocar con el cuadro de objetivo.
 
+### 1e. Versión de un solo archivo (para publicar)
+- `python3 herramientas/un_archivo.py <carpeta>` arma un `index.html` único (unos 2,8 MB) con estilos, código, imágenes y fotos del museo incrustados. Sirve para Netlify Drop u otro sitio donde solo se pueda subir un archivo.
+- Probado abierto solo, en una carpeta vacía: partida completa, museo con fotos, créditos y los 9 tamaños de pantalla, sin errores.
+- **Publicar en Netlify:** entrar a app.netlify.com/drop (con cuenta gratis), arrastrar la carpeta que contiene ese `index.html` y luego cambiar el nombre del sitio en Site configuration → Change site name.
+
 ## 2. Probado y pendiente de probar
 
 ### Probado en la v0.6 (Chromium sin interfaz, Playwright, desde el zip, capturas revisadas)
