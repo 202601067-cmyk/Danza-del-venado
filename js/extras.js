@@ -109,7 +109,9 @@
     }
     // con todas las piezas, la danza empieza en la iglesia
     if (J.contarPiezas() >= J.total()) return npc('mayordoma', 'Llevá todo a la iglesia: la mayordoma empieza la danza');
-    var orden = window.ORDEN_PIEZAS.filter(function (k) { return !PZ[k].secreto; });
+    // orden de la guía: primero lo del Viejo (la Siguanaba está en la quebrada) y después la cueva del Cipitío, que se entra pasando la quebrada
+    var PRIMERO = ['mascara_viejo', 'fusil', 'mascara_tigre'];
+    var orden = PRIMERO.concat(window.ORDEN_PIEZAS.filter(function (k) { return !PZ[k].secreto && PRIMERO.indexOf(k) < 0; }));
     for (var i = 0; i < orden.length; i++) {
       var k = orden[i];
       if (P.piezas[k] && !P.entregadas[k] && PZ[k].dueno) { var r = npc(PZ[k].dueno, 'Llevale ' + PZ[k].nombre + ' ' + aQuien(PZ[k].dueno)); if (r) return r; }
@@ -123,7 +125,7 @@
           texto: jefe ? 'Vencé a ' + JEFE_NOMBRE[PZ[k].jefe] + ' ' + en + ' (tiene ' + PZ[k].nombre + ')' : 'Buscá ' + PZ[k].nombre + ' ' + en };
       }
     }
-    var gente = ['tigre', 'tamborero', 'venado', 'viejo', 'vieja', 'talaxte', 'maldiorin', 'abuelito', 'mayordoma'];
+    var gente = ['viejo', 'tigre', 'tamborero', 'venado', 'vieja', 'talaxte', 'maldiorin', 'abuelito', 'mayordoma'];
     for (i = 0; i < gente.length; i++) {
       if (!P.banderas['a_' + gente[i]]) { var g = npc(gente[i], 'Hablá con ' + conQuien(gente[i])); if (g) return g; }
     }

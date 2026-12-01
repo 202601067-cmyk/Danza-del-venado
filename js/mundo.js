@@ -241,6 +241,7 @@
     var peleando = this.combate && this.combate.estado === 'lucha';
     if (E.pulsado('piezas') && !peleando) { J.abrirPanelPiezas(); return; }
     if (E.pulsado('logros')) { J.abrirLogros(); return; }
+    if (E.pulsado('ayuda') && !peleando) { J.abrirControles(); return; }
     if (this.polvora) { this.polvora.actualizar(dt); if (!this.avisoNoche) { this.avisoNoche = true; J.subtitulo('[Pólvora del 3 de mayo: ¡viva la fiesta!]', 3); } }
     if (P.banderas.escondite === 'jugando') {
       this.tLadra = (this.tLadra || 0) - dt;
@@ -469,9 +470,9 @@
       J.texto(ctx, nom, J.W / 2, 86, 'oro_claro', { centro: true });
       ctx.globalAlpha = 1;
     }
-    if (!J.esTactil && this.tiempo < 12 && !J.overlays.length && !(this.combate && this.combate.estado !== 'fin')) {
-      ctx.globalAlpha = Math.min(1, (12 - this.tiempo) / 2);
-      var ayuda = 'WASD/flechas: caminar · E: hablar · M: mapa · P: piezas · Esc: opciones';
+    if (!J.esTactil && this.tiempo < 15 && !J.overlays.length && !(this.combate && this.combate.estado !== 'fin')) {
+      ctx.globalAlpha = Math.min(1, (15 - this.tiempo) / 2);
+      var ayuda = 'E: hablar · P: piezas/honda · M: mapa · L: logros · Esc: opciones · H: ayuda';
       var aw = J.anchoTexto(ayuda) + 10;
       J.rect(ctx, J.W - aw - 4, J.H - 18, aw, 14, 'negro');
       J.texto(ctx, ayuda, J.W - aw + 1, J.H - 17, 'lila_claro');

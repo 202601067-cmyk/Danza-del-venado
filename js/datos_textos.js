@@ -43,13 +43,13 @@ window.DIALOGOS = {
     ['abuela', 'Las máscaras son de madera y la iglesia las cuida como oro. Sin ellas no hay danza... y sin danza, no hay fiesta.'],
     ['mar', 'Tranquila. Yo las busco. ¿Por dónde empiezo?'],
     ['abuela', 'Preguntale a cada danzante qué perdió. Todos se acuerdan de algo... a medias, como siempre.'],
-    ['abuela', 'El Tigre anda ensayando en el escenario de la función, al sur. Seguí la calle empedrada para abajo.'],
+    ['abuela', 'Empezá por el Viejo: anda en la calle del este, frente a su casa. Después buscá al Tigre, que ensaya en el escenario, al sur.'],
     ['abuela', 'Y llevate esta honda, que era de tu abuelo. Dicen que esta noche andan sueltos la Siguanaba, el Cipitío y hasta el Cadejo. ¡Por si acaso!'],
     ['nadie', 'Recibiste la honda. Cuando te enfrentés a una leyenda, presioná P para disparar (en el celular, el botón A).'],
     ['nadie', 'Consejo: con MAPA (tecla M) viajás rápido a los lugares que ya visitaste. Los nuevos se descubren caminando.']
   ],
   abuela_otra: [
-    ['abuela', '¿Ya fuiste a ver al Tigre? Está en el escenario, al sur del pueblo. Y no te me desvelés, que mañana hay que madrugar.']
+    ['abuela', '¿Ya fuiste a ver al Viejo? Está en la calle del este, frente a su casa. Y no te me desvelés, que mañana hay que madrugar.']
   ],
   tigre_a: [
     ['tigre', '¡RRRAAAWR! ...Ah, sos vos. Perdoná, estoy ensayando el rugido. Sin máscara solo parezco un señor gritando.'],

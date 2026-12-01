@@ -47,7 +47,7 @@
 
   // Pista de la abuela: el próximo danzante que Mar todavía no conoce
   function pistaAbuela() {
-    var P = J.partida, orden = ['tigre', 'tamborero', 'venado', 'viejo', 'vieja', 'talaxte', 'maldiorin'];
+    var P = J.partida, orden = ['viejo', 'tigre', 'tamborero', 'venado', 'vieja', 'talaxte', 'maldiorin'];
     for (var i = 0; i < orden.length; i++) {
       if (!P.banderas['a_' + orden[i]]) return 'Buscá a ' + window.NPCS[orden[i]].nombre.replace(' (Juanchi)', '') + ': anda ' + window.NPCS[orden[i]].donde + '.';
     }

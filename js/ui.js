@@ -130,6 +130,7 @@
     item(function () { return 'Flecha de objetivo: ' + si(O.flecha); }, { elegir: function () { O.flecha = !O.flecha; J.guardarOpciones(); } });
     item(function () { return 'Controles: ' + (J.esTactil ? 'teléfono o tablet' : 'computadora'); }, { elegir: function () { J.ponerDispositivo(J.esTactil ? 'pc' : 'tactil'); } });
     if (enJuego) item(function () { return 'Logros (' + J.contarLogros() + '/' + window.LOGROS.length + ')'; }, { elegir: function () { m.cerrar(); J.abrirLogros(); } });
+    item('Ver controles', { elegir: function () { m.cerrar(); J.abrirControles(); } });
     item('Pantalla completa', { elegir: function () { J.pantallaCompleta(); } });
     item(function () { return confirmar ? '¿Seguro? Elegí otra vez para borrar' : 'Borrar partida guardada'; }, {
       elegir: function () {
@@ -145,6 +146,77 @@
       pie: '♪ Música y sonidos: recreación chiptune original (no es la música tradicional)' });
     return m;
   };
+  // ---------------------------------------------------------------- cómo se juega (controles)
+  // Se muestra antes de empezar una partida nueva; también desde Opciones → Ver controles y con la tecla H.
+  J.abrirControles = function (alCerrar) {
+    var t = 0, cerrado = false, empezar = !!alCerrar;
+    var FILAS_PC = [
+      [['W', 'A', 'S', 'D'], 'o flechas', 'Caminar'],
+      [['E'], 'Espacio o Enter', 'Hablar, revisar y avanzar'],
+      [['P'], '', 'En una pelea: disparar la honda'],
+      [['P'], '', 'Caminando: panel de piezas y pistas'],
+      [['M'], '', 'Mapa y viaje rápido'],
+      [['L'], '', 'Logros'],
+      [['Esc'], '', 'Opciones (volumen, subtítulos...)'],
+      [['H'], '', 'Ver esta ayuda otra vez']
+    ];
+    var FILAS_TACTIL = [
+      [['◉'], 'joystick', 'Caminar'],
+      [['A'], '', 'Hablar, revisar, avanzar y disparar la honda'],
+      [['B'], '', 'Volver y cerrar'],
+      [['MAPA'], '', 'Mapa y viaje rápido'],
+      [['PIEZAS'], '', 'Panel de piezas y pistas'],
+      [['☰'], '', 'Opciones, logros y esta ayuda'],
+      [['toque'], '', 'Tocar la pantalla también avanza los diálogos']
+    ];
+    function tecla(ctx, x, y, txt) {
+      var icono = txt === '☰' || txt === '◉';   // la fuente no trae esos signos: se dibujan
+      var w = icono ? 15 : Math.max(13, J.anchoTexto(txt) + 8);
+      J.rect(ctx, x, y, w, 14, 'negro'); J.rect(ctx, x + 1, y + 1, w - 2, 12, 'cal'); J.rect(ctx, x + 1, y + 11, w - 2, 2, 'piedra_clara');
+      if (txt === '☰') { for (var i = 0; i < 3; i++) J.rect(ctx, x + 4, y + 3 + i * 3, 7, 2, 'negro'); }
+      else if (txt === '◉') { J.rect(ctx, x + 4, y + 3, 7, 7, 'naranja'); J.rect(ctx, x + 5, y + 4, 3, 2, 'oro_claro'); }
+      else J.texto(ctx, txt, x + 4, y + 1, 'negro');
+      return w;
+    }
+    function cerrar() {
+      if (cerrado) return; cerrado = true;
+      var i = J.overlays.indexOf(o); if (i >= 0) J.overlays.splice(i, 1);
+      J.audio.sfx(empezar ? 'elegir' : 'cerrar');
+      if (alCerrar) alCerrar();
+    }
+    var o = { nombre: 'controles', bloquea: true, o: {},   // «o» hace que los subtítulos no se dibujen encima
+      actualizar: function (dt) {
+        t += dt; if (t < 0.3) return;
+        var E = J.entrada;
+        if (E.pulsado('accion') || E.pulsado('atras') || E.pulsado('ayuda') || E.toque) cerrar();
+      },
+      dibujar: function (ctx) {
+        ctx.globalAlpha = 0.75; J.rect(ctx, 0, 0, J.W, J.H, 'negro'); ctx.globalAlpha = 1;
+        J.caja(ctx, 28, 8, 424, 254, { borde: 'oro', fondo: 'noche' });
+        J.texto(ctx, 'CÓMO SE JUEGA', J.W / 2, 16, 'oro_claro', { centro: true, sombra: 'vino' });
+        J.texto(ctx, J.esTactil ? 'Teléfono o tablet' : 'Computadora (teclado)', J.W / 2, 30, 'lila_claro', { centro: true });
+        var filas = J.esTactil ? FILAS_TACTIL : FILAS_PC, y = 46;
+        filas.forEach(function (f) {
+          var x = 44;
+          f[0].forEach(function (k) { x += tecla(ctx, x, y, k) + 3; });
+          if (f[1]) { J.texto(ctx, f[1], x + 2, y + 1, 'piedra_clara'); }
+          J.texto(ctx, f[2], 196, y + 1, 'cal');
+          y += J.esTactil ? 19 : 17;
+        });
+        // cuadro de objetivo
+        var by = 192;
+        J.rect(ctx, 40, by, 400, 34, 'negro'); J.rect(ctx, 40, by, 2, 34, 'oro');
+        J.texto(ctx, '★ Arriba a la izquierda siempre dice qué hacer', 48, by + 3, 'oro_claro');
+        J.texto(ctx, '» y cómo llegar. La flecha amarilla te guía.', 48, by + 18, 'cal');
+        if (Math.floor(t * 2) % 2 === 0 || t < 0.3) {
+          var pie = empezar ? (J.esTactil ? 'Tocá la pantalla para empezar' : 'E o Enter para empezar') : (J.esTactil ? 'Tocá para cerrar' : 'E o Esc para cerrar');
+          J.texto(ctx, pie, J.W / 2, 238, 'oro_claro', { centro: true });
+        }
+      } };
+    J.overlays.push(o); J.audio.sfx('abrir');
+    return o;
+  };
+
   J.pantallaCompleta = function () {
     var el = document.documentElement;
     try {

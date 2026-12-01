@@ -187,15 +187,15 @@
       if (menu) { menu.cerrar(); menu = null; }
       if (nueva) {
         J.borrarPartida(); J.partida = J.partidaNueva(); J.guardar();
-        // carga lo necesario y muestra la cinemática de la víspera antes de llegar al pueblo
-        J.transicion(function () {
+        // primero «Cómo se juega» (teclas o botones), después la carga y la cinemática de la víspera
+        J.abrirControles(function () { J.transicion(function () {
           J.pantallaCarga(['pueblo', 'cueva', 'quebrada', 'azotea'], 'Había una vez, en San Juan Nonualco...', function () {
             J.transicion(function () {
               J.cambiarEscena({ nombre: 'intro', dibujar: function (ctx) { J.rect(ctx, 0, 0, J.W, J.H, 'negro'); } });
               J.cinematicaIntro(function () { J.irA('pueblo', 'plaza', true); });
             });
           });
-        });
+        }); });
       }
       else {
         var p = J.cargarPartida();

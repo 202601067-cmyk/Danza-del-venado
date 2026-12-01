@@ -84,7 +84,7 @@ window.CHARLAS = {
         ['tigre', 'Soy el Tigre, pero en el pueblo todos me dicen Juanchi. Anoche me fui a practicar a un lugar donde el rugido hace eco... y ahí dejé la máscara.'],
         ['mar', '¿Un lugar con eco?'],
         ['tigre', 'Oscuro, con piedras que brillan moradas. Se entra por la quebrada, al oeste del pueblo. ¡Ahí adentro hasta los pasos suenan!'],
-        ['tigre', 'Y cuidado: dicen que en esa cueva vive el Cipitío, que agarra todo lo que encuentra.']],
+        ['tigre', 'Y cuidado: a la cueva se entra por la quebrada, donde sale la Siguanaba, y adentro vive el Cipitío, que agarra todo lo que encuentra.']],
     b: [[['tigre', '¿Y mi máscara? ...No, eso que traés es tu cara. Seguí buscando, cipota.'], ['tigre', 'La cueva de cristales, por la quebrada. Donde el eco te contesta.']],
         [['tigre', 'Mientras tanto practico: ¡RAWR! ...Bueno, sin máscara asusto menos que un zancudo.']]],
     c: { mascara_tigre: [['tigre', '¡MI MÁSCARA! Ahora sí: ¡RRRRAAAAAWR!'],

@@ -239,6 +239,11 @@ Ver la tabla de decisiones (sección 4). Incluye:
 - **Créditos:** nueva sección «CÓDIGO» (HTML5, JavaScript y Canvas 2D; arte con Python + Pillow; sonido con Web Audio API). Sin logos de la universidad, por decisión de la autora.
 - Subtítulos de sonido y avisos se movieron un poco más abajo para no chocar con el cuadro de objetivo.
 
+### 1f. Ajustes del 1 de diciembre (publicado en GitHub Pages)
+- **Orden de la aventura:** la abuela y la flecha mandan primero con el Viejo (su máscara la tiene la Siguanaba, en la quebrada) y después con el Tigre (el Cipitío está en la cueva, que se entra pasando la quebrada). Así ya no te mandan al Cipitío y te topás antes con la Siguanaba. El Tigre también avisa que en la quebrada sale la Siguanaba.
+- **«Cómo se juega»:** pantalla de controles antes de empezar una partida nueva (versión teclado o versión táctil, según lo elegido). Se vuelve a ver con la tecla H o en Opciones → Ver controles. La ayuda de abajo, en los primeros 15 s, ahora dice: E hablar · P piezas/honda · M mapa · L logros · Esc opciones · H ayuda.
+- **Publicación:** repositorio `202601067-cmyk/Danza-del-venado` (ramas `main` y `gh-pages`), página https://202601067-cmyk.github.io/Danza-del-venado/ (hay que tener activado Settings → Pages).
+
 ### 1e. Versión de un solo archivo (para publicar)
 - `python3 herramientas/un_archivo.py <carpeta>` arma un `index.html` único (unos 2,8 MB) con estilos, código, imágenes y fotos del museo incrustados. Sirve para Netlify Drop u otro sitio donde solo se pueda subir un archivo.
 - Probado abierto solo, en una carpeta vacía: partida completa, museo con fotos, créditos y los 9 tamaños de pantalla, sin errores.

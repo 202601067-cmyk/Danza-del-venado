@@ -6,7 +6,7 @@
     ArrowLeft: 'izq', KeyA: 'izq', ArrowRight: 'der', KeyD: 'der', ArrowUp: 'arr', KeyW: 'arr', ArrowDown: 'aba', KeyS: 'aba',
     KeyE: 'accion', Space: 'accion', Enter: 'accion', NumpadEnter: 'accion',
     Escape: 'atras', Backspace: 'atras', KeyQ: 'atras',
-    KeyM: 'mapa', KeyP: 'piezas', Tab: 'piezas', KeyO: 'menu', KeyL: 'logros'
+    KeyM: 'mapa', KeyP: 'piezas', Tab: 'piezas', KeyO: 'menu', KeyL: 'logros', KeyH: 'ayuda'
   };
   var E = J.entrada = { tec: {}, virt: {}, latch: {}, antes: {}, ahora: {}, eje: { x: 0, y: 0 }, toque: null, _toque: null, usado: false };
 
